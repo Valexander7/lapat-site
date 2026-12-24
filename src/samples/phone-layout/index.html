@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Mobile layout repair | Browser QA sample</title>
+<style>
+*{box-sizing:border-box}html{background:#f9faf6;color:#143437;font:16px/1.48 -apple-system,BlinkMacSystemFont,Arial,sans-serif}
+body{margin:0}main{width:min(960px,calc(100% - 56px));margin:0 auto;padding:38px 0 26px}
+header{display:flex;justify-content:space-between;gap:12px;align-items:center;border-bottom:1px solid #bfcfc9;padding-bottom:15px}
+header strong{font-size:13px;letter-spacing:1.6px;color:#156351}
+header span{font-size:14px;color:#536766}
+h1{font-weight:760;letter-spacing:-.044em;font-size:clamp(34px,4vw,52px);line-height:1.07;margin:30px 0 12px}
+p{margin:0;color:#3f5b5e;font-size:17px;max-width:72ch}
+.controls{display:flex;gap:16px 30px;margin:26px 0 20px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+fieldset{border:0;padding:0;margin:0;min-width:0}legend{padding:0;margin-bottom:7px;font-weight:650;font-size:14px}
+.choices{display:flex;flex-wrap:wrap;gap:6px}
+label{position:relative}
+input{width:1px;height:1px;position:absolute;opacity:0;top:8px;left:8px}
+label span{display:block;text-align:center;min-width:60px;font:600 15px/1.4 -apple-system,BlinkMacSystemFont,Arial,sans-serif;border:1px solid #abc1bc;border-radius:100px;background:#fff;color:#103e40;padding:9px 17px;cursor:pointer}
+input:checked+span{background:#13584c;border-color:#13584c;color:#fff}
+input:focus-visible+span{outline:3px solid #bd4618;outline-offset:3px}label:hover span{border-color:#156351}
+#result{max-width:100%;font-weight:600;font-size:16px;color:#165b4d}
+.board{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:26px;padding:26px;background:#12383a;border-radius:20px}
+.sample{min-width:0;display:flex;flex-direction:column;align-items:center}
+h2{margin:0 0 13px;display:flex;justify-content:space-between;gap:6px;font-size:21px;color:white;align-items:baseline;line-height:1.2}
+h2 span{font-size:15px;letter-spacing:.1px;font-weight:550;color:#b0efd3}
+#one span{color:#ffc2a8}
+.viewport{background:#f7f5ed;border-radius:13px;position:relative;overflow:hidden}
+iframe{border:0;display:block;transform-origin:0 0;color-scheme:light;background:#f7f5ed}
+hr{height:1px;border:0;background:#c7d5d2;margin:26px 0 16px}
+.info{display:grid;grid-template-columns:1fr 1fr;gap:36px;margin-top:27px}
+h3{font-size:19px;margin:0 0 6px;line-height:1.21;letter-spacing:-.25px}
+.info p{font-size:16px}
+footer{font-size:13px;color:#4f6464;display:flex;justify-content:space-between;gap:3px 14px;flex-wrap:wrap}
+#view{display:none}
+#tip{font-weight:450;font-size:15px;margin-top:13px}
+@media(max-width:830px){
+main{width:calc(100% - 32px);padding-top:20px}
+.board,.info{grid-template-columns:1fr;gap:20px}
+#view{display:block}
+.controls{margin:20px 0 16px;gap:13px}
+.sample[hidden]{display:none}
+h1{margin-top:20px}
+p{font-size:16px}
+.board{padding:18px 12px}
+#result{width:100%}
+header{flex-wrap:wrap;gap:4px 10px}
+h2{font-size:20px}
+h2 span{font-size:14px}
+}
+@media(max-width:445px){.choices{gap:5px}
+label span{padding:10px 12px;min-width:54px}
+header span{font-size:13px}}
+@media(max-width:355px){label span{padding:9px 10px;min-width:40px;font-size:14px}}
+</style>
+<main>
+<header><strong>BROWSER QA SAMPLE</strong><span>John &nbsp; / &nbsp; Open source contributor</span></header>
+<h1>Can you see the whole button?</h1>
+<p>A booking card pushed “View times” off the right edge on small screens. Choose a screen width to try the original page and the repair.</p>
+<div class="controls">
+<fieldset><legend>Screen width in pixels</legend>
+<div class="choices">
+<label><input name="width" type="radio" value="320"><span>320</span></label>
+<label><input name="width" type="radio" value="360" checked><span>360</span></label>
+<label><input name="width" type="radio" value="390"><span>390</span></label>
+<label><input name="width" type="radio" value="414"><span>414</span></label>
+<label><input name="width" type="radio" value="768"><span>768</span></label>
+</div>
+</fieldset>
+<fieldset id="view"><legend>Page version</legend><div class="choices">
+<label><input name="mode" type="radio" value="before"><span>Before</span></label>
+<label><input name="mode" type="radio" value="after" checked><span>After</span></label>
+</div></fieldset>
+<output id="result" aria-live="polite"></output>
+</div>
+<div class="board">
+<section id="one" class="sample"><h2>Before <span></span></h2><div class="viewport"><iframe title="Original booking page"></iframe></div></section>
+<section id="two" class="sample"><h2>After <span></span></h2><div class="viewport"><iframe title="Repaired booking page"></iframe></div></section>
+</div>
+<p id="tip">Try the button with a click or press Tab to reach it and Enter to open the times. Previews scale to fit this page.</p>
+<div class="info">
+<section><h3>What changed</h3><p>The card was always 456 pixels wide. It can now shrink when space is tight. At 360 pixels, it uses 324 pixels and leaves 18 pixels on each side.</p></section>
+<section><h3>How it was tested</h3><p>All 33 checks passed across Chromium, Firefox and WebKit. The original and repaired pages matched pixel for pixel at four wider screen sizes, including 1,366 pixels.</p></section>
+</div>
+<hr><footer><span>Original demonstration &nbsp; · &nbsp; AI-assisted</span><span>Desktop browsers at 11 widths &nbsp; · &nbsp; 24 Dec 2026</span></footer>
+</main>
+<script>
+const docs=["\u003C!doctype html>\n\u003Chtml lang=\"en\">\n\u003Chead>\n\u003Cmeta charset=\"utf-8\">\n\u003Cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003Ctitle>Sunset ridge walk | Layout test\u003C/title>\n\u003Cstyle>\n*{box-sizing:border-box}\nbody{margin:0;background:#f7f5ed;color:#112b30;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}\nmain{padding:18px}\narticle{width:456px;margin:auto;background:white;overflow:clip;border-radius:20px;box-shadow:0 3px 14px #15303314}\nsvg{display:block;width:100%;height:184px}\nsection{padding:20px 20px 21px}\nh1{font-size:28px;line-height:1.13;letter-spacing:-1.1px;margin:0 0 8px}\np{font-size:16px;color:#476164;margin:0 0 24px;line-height:1.35}\nfooter{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding-top:17px;border-top:1px solid #dce5e1}\nstrong{font-size:21px;letter-spacing:-.4px;white-space:nowrap}\nbutton{font:inherit;font-size:16px;font-weight:650;border:0;background:#10594d;color:white;border-radius:24px;padding:14px 20px;cursor:pointer}\nbutton:focus-visible{outline:3px solid #ee883d;outline-offset:3px}\noutput{display:block;font-size:16px}\noutput:not(:empty){padding-top:16px}\n\u003C/style>\n\u003C/head>\n\u003Cbody>\n\u003Cmain>\n\u003Carticle>\n\u003Csvg viewBox=\"0 0 456 242\" aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" xmlns=\"http://www.w3.org/2000/svg\">\n  \u003Cdefs>\n    \u003ClinearGradient id=\"sky\" x2=\"0\" y2=\"1\">\u003Cstop stop-color=\"#ff8767\"/>\u003Cstop offset=\"1\" stop-color=\"#ffdf9a\"/>\u003C/linearGradient>\n    \u003Cpath id=\"pine\" d=\"M0 0 -8 23 -5 22 -12 38 -7 36 -17 57 -9 54 -20 75 -4 72 -4 85 4 85 4 72 20 75 9 54 17 57 7 36 12 38 5 22 8 23Z\"/>\n  \u003C/defs>\n  \u003Cpath fill=\"url(#sky)\" d=\"M0 0H456V242H0Z\"/>\n  \u003Ccircle cx=\"280\" cy=\"78\" r=\"44\" fill=\"#fff4bc\"/>\n  \u003Cpath d=\"M0 112 81 84 141 108 211 71 238 89 282 112 323 88 363 97 429 62 456 73V242H0Z\" fill=\"#e77954\"/>\n  \u003Cpath d=\"M0 96 67 55 96 76 120 84 209 124 256 116 275 122 309 110 339 116 369 96 438 71 456 91V242H0Z\" fill=\"#ad5c4e\"/>\n  \u003Cpath d=\"M0 75 63 122 97 124 160 143 232 156 307 129 340 131 396 104 456 91V242H0Z\" fill=\"#534854\"/>\n  \u003Cpath d=\"M0 115Q95 126 156 156T306 173L456 115V242H0Z\" fill=\"#376665\"/>\n  \u003Cpath d=\"M0 198Q95 188 175 179T315 154Q410 130 456 124V242H0Z\" fill=\"#174b46\"/>\n  \u003Cpath d=\"M232 174Q311 179 259 195T261 242H323Q221 210 277 196T232 174Z\" fill=\"#ffb272\"/>\n  \u003Cg fill=\"#0d3436\">\n    \u003Cpath d=\"M0 164Q95 167 194 242H0ZM456 134Q376 182 328 242H456Z\"/>\n    \u003Cuse href=\"#pine\" transform=\"translate(43,40) scale(2.25)\"/>\n    \u003Cuse href=\"#pine\" transform=\"translate(106,98) scale(1.43)\"/>\n    \u003Cuse href=\"#pine\" transform=\"translate(141,147) scale(.78)\"/>\n    \u003Cuse href=\"#pine\" transform=\"translate(418,68) scale(1.78)\"/>\n    \u003Cuse href=\"#pine\" transform=\"translate(370,132) scale(.98)\"/>\n    \u003Cuse href=\"#pine\" transform=\"translate(341,156) scale(.55)\"/>\n  \u003C/g>\n  \u003Cpath d=\"M150 53q9 0 13 6 3-7 11-9m3-12q7 0 10 4 2-6 9-7\" fill=\"none\" stroke=\"#2e3a40\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n\u003C/svg>\n\u003Csection>\n\u003Ch1>Sunset ridge walk\u003C/h1>\n\u003Cp>5 km &nbsp;·&nbsp; 2 hours &nbsp;·&nbsp; Moderate\u003C/p>\n\u003Cfooter>\u003Cstrong>6 spots\u003C/strong>\u003Cbutton type=\"button\" aria-expanded=\"false\" aria-controls=\"details\">View times\u003C/button>\u003C/footer>\n\u003Coutput id=\"details\" aria-live=\"polite\">\u003C/output>\n\u003C/section>\n\u003C/article>\n\u003C/main>\n\u003Cscript>\nconst trigger=document.querySelector('button')\ntrigger.addEventListener('click',()=>{\n  const open=trigger.getAttribute('aria-expanded')!=='true'\n  trigger.setAttribute('aria-expanded',String(open))\n  document.querySelector('output').textContent=open?'Saturday at 4 pm or Sunday at 5 pm':''\n})\n\u003C/script>\n\u003C/body>\n\u003C/html>\n","\u003C!doctype html>\n\u003Chtml lang=\"en\">\n\u003Chead>\n\u003Cmeta charset=\"utf-8\">\n\u003Cmeta name=\"viewport\" content=\"width=device-width,initial-scale=1\">\n\u003Ctitle>Sunset ridge walk | Layout test\u003C/title>\n\u003Cstyle>\n*{box-sizing:border-box}\nbody{margin:0;background:#f7f5ed;color:#112b30;font-family:-apple-system,BlinkMacSystemFont,Arial,sans-serif}\nmain{padding:18px}\narticle{width:min(456px,100%);margin:auto;background:white;overflow:clip;border-radius:20px;box-shadow:0 3px 14px #15303314}\nsvg{display:block;width:100%;height:184px}\nsection{padding:20px 20px 21px}\nh1{font-size:28px;line-height:1.13;letter-spacing:-1.1px;margin:0 0 8px}\np{font-size:16px;color:#476164;margin:0 0 24px;line-height:1.35}\nfooter{display:flex;justify-content:space-between;gap:12px;align-items:center;flex-wrap:wrap;padding-top:17px;border-top:1px solid #dce5e1}\nstrong{font-size:21px;letter-spacing:-.4px;white-space:nowrap}\nbutton{font:inherit;font-size:16px;font-weight:650;border:0;background:#10594d;color:white;border-radius:24px;padding:14px 20px;cursor:pointer}\nbutton:focus-visible{outline:3px solid #ee883d;outline-offset:3px}\noutput{display:block;font-size:16px}\noutput:not(:empty){padding-top:16px}\n\u003C/style>\n\u003C/head>\n\u003Cbody>\n\u003Cmain>\n\u003Carticle>\n\u003Csvg viewBox=\"0 0 456 242\" aria-hidden=\"true\" preserveAspectRatio=\"xMidYMid slice\" xmlns=\"http://www.w3.org/2000/svg\">\n  \u003Cdefs>\n    \u003ClinearGradient id=\"sky\" x2=\"0\" y2=\"1\">\u003Cstop stop-color=\"#ff8767\"/>\u003Cstop offset=\"1\" stop-color=\"#ffdf9a\"/>\u003C/linearGradient>\n    \u003Cpath id=\"pine\" d=\"M0 0 -8 23 -5 22 -12 38 -7 36 -17 57 -9 54 -20 75 -4 72 -4 85 4 85 4 72 20 75 9 54 17 57 7 36 12 38 5 22 8 23Z\"/>\n  \u003C/defs>\n  \u003Cpath fill=\"url(#sky)\" d=\"M0 0H456V242H0Z\"/>\n  \u003Ccircle cx=\"280\" cy=\"78\" r=\"44\" fill=\"#fff4bc\"/>\n  \u003Cpath d=\"M0 112 81 84 141 108 211 71 238 89 282 112 323 88 363 97 429 62 456 73V242H0Z\" fill=\"#e77954\"/>\n  \u003Cpath d=\"M0 96 67 55 96 76 120 84 209 124 256 116 275 122 309 110 339 116 369 96 438 71 456 91V242H0Z\" fill=\"#ad5c4e\"/>\n  \u003Cpath d=\"M0 75 63 122 97 124 160 143 232 156 307 129 340 131 396 104 456 91V242H0Z\" fill=\"#534854\"/>\n  \u003Cpath d=\"M0 115Q95 126 156 156T306 173L456 115V242H0Z\" fill=\"#376665\"/>\n  \u003Cpath d=\"M0 198Q95 188 175 179T315 154Q410 130 456 124V242H0Z\" fill=\"#174b46\"/>\n  \u003Cpath d=\"M232 174Q311 179 259 195T261 242H323Q221 210 277 196T232 174Z\" fill=\"#ffb272\"/>\n  \u003Cg fill=\"#0d3436\">\n    \u003Cpath d=\"M0 164Q95 167 194 242H0ZM456 134Q376 182 328 242H456Z\"/>\n    \u003Cuse href=\"#pine\" transform=\"translate(43,40) scale(2.25)\"/>\n    \u003Cuse href=\"#pine\" transform=\"translate(106,98) scale(1.43)\"/>\n    \u003Cuse href=\"#pine\" transform=\"translate(141,147) scale(.78)\"/>\n    \u003Cuse href=\"#pine\" transform=\"translate(418,68) scale(1.78)\"/>\n    \u003Cuse href=\"#pine\" transform=\"translate(370,132) scale(.98)\"/>\n    \u003Cuse href=\"#pine\" transform=\"translate(341,156) scale(.55)\"/>\n  \u003C/g>\n  \u003Cpath d=\"M150 53q9 0 13 6 3-7 11-9m3-12q7 0 10 4 2-6 9-7\" fill=\"none\" stroke=\"#2e3a40\" stroke-width=\"3\" stroke-linecap=\"round\"/>\n\u003C/svg>\n\u003Csection>\n\u003Ch1>Sunset ridge walk\u003C/h1>\n\u003Cp>5 km &nbsp;·&nbsp; 2 hours &nbsp;·&nbsp; Moderate\u003C/p>\n\u003Cfooter>\u003Cstrong>6 spots\u003C/strong>\u003Cbutton type=\"button\" aria-expanded=\"false\" aria-controls=\"details\">View times\u003C/button>\u003C/footer>\n\u003Coutput id=\"details\" aria-live=\"polite\">\u003C/output>\n\u003C/section>\n\u003C/article>\n\u003C/main>\n\u003Cscript>\nconst trigger=document.querySelector('button')\ntrigger.addEventListener('click',()=>{\n  const open=trigger.getAttribute('aria-expanded')!=='true'\n  trigger.setAttribute('aria-expanded',String(open))\n  document.querySelector('output').textContent=open?'Saturday at 4 pm or Sunday at 5 pm':''\n})\n\u003C/script>\n\u003C/body>\n\u003C/html>\n"]
+const panes=[...document.querySelectorAll('.sample')]
+const small=matchMedia('(max-width:830px)')
+const read=name=>document.querySelector('input[name="'+name+'"]:checked').value
+const label=document.querySelector('#result')
+let loaded=0
+function update(){
+ if(loaded<2)return
+ const width=+read('width')
+ let changes=[]
+ for(const [idx,section] of panes.entries()){
+   const active=!small.matches||(read('mode')==='before'?idx===0:idx===1)
+   section.hidden=false
+   const f=section.querySelector('iframe')
+   const preview=section.querySelector('.viewport')
+   const head=section.querySelector('h2')
+   const doc=f.contentDocument
+   const scale=Math.min(1,section.clientWidth/width)
+   let targetWidth=Math.floor(width*scale)
+   head.style.width=Math.min(section.clientWidth,Math.max(270,targetWidth))+'px'
+   preview.style.width=targetWidth+'px'
+   f.style.width=width+'px'
+   f.style.height='512px'
+   f.style.transform='scale('+scale+')'
+   preview.style.height=Math.ceil(512*scale)+'px'
+   const delta=Math.max(0,doc.documentElement.scrollWidth-doc.documentElement.clientWidth)
+   changes.push(delta)
+   head.querySelector('span').textContent=delta>0?delta+' px too wide':'Fits the screen'
+   f.contentWindow.scrollTo(0,0)
+   if(!active)section.hidden=true
+ }
+ label.textContent=changes[0]===changes[1]?'Both versions fit this width.':'Extra width fell from '+changes[0]+' px to '+changes[1]+' px.'
+}
+function resetFields(){
+ panes.forEach(section=>{const f=section.querySelector('iframe')
+ if(f.contentDocument.querySelector('button[aria-expanded="true"]'))f.contentDocument.querySelector('button').click()})
+ update()
+}
+panes.forEach((section,i)=>{
+ const frame=section.querySelector('iframe')
+ frame.addEventListener('load',()=>{if(frame.contentDocument.querySelector('article')){loaded++;update()}},{once:true})
+ frame.srcdoc=docs[i]
+})
+document.querySelectorAll('input').forEach(n=>n.addEventListener('change',resetFields))
+small.addEventListener('change',update)
+window.addEventListener('resize',()=>requestAnimationFrame(update))
+</script>
+</html>

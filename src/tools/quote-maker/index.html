@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Free quote maker | Lapat Works</title><meta name="description" content="Make a clean quotation with VAT and save it as a PDF. Runs in your browser.">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';img-src 'self' data:;style-src 'self' 'unsafe-inline';script-src 'self';frame-src 'self';base-uri 'none';form-action 'none';object-src 'none'">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml"><link rel="stylesheet" href="../../style.css"><link rel="stylesheet" href="tool.css"></head><body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap"><a class="mark" href="../../"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#23206b" d="M0 0h32v32H0z"/><path fill="#ffc21a" d="M5 5h8v14h14v8H5z"/><path fill="#fff" d="M16 5h11v11H16z"/></svg>Lapat Works</a><nav aria-label="Main"><a href="../../#free">More free tools</a><a href="../../#start">Start a job</a></nav></div></header>
+<main id="main" class="wrap page">
+<div class="noprint"><h1>Quote maker</h1><p class="intro">Fill this in, check the total, then print it or save it as a PDF. Your quote is saved only in this browser.</p></div>
+<div class="grid">
+<form id="q" class="noprint">
+<div class="pair"><div class="field"><label for="from">Your business</label><textarea id="from" rows="3" placeholder="Name, address, contact"></textarea></div><div class="field"><label for="to">Customer</label><textarea id="to" rows="3" placeholder="Name, address"></textarea></div></div>
+<div class="pair three"><div class="field"><label for="no">Quote number</label><input id="no" type="text"></div><div class="field"><label for="date">Date</label><input id="date" type="date"></div><div class="field"><label for="until">Valid until</label><input id="until" type="date"></div></div>
+<fieldset class="field"><legend>Items</legend><div id="items"></div><button type="button" class="button plain" id="add">Add an item</button></fieldset>
+<div class="pair"><div class="field"><label for="vat">VAT</label><select id="vat"><option value="none">No VAT</option><option value="add">Add 12% on top</option><option value="inc">Prices already include 12%</option></select></div><div class="field"><label for="cur">Currency</label><select id="cur"><option value="PHP">Philippine peso</option><option value="USD">US dollar</option></select></div></div>
+<div class="field"><label for="notes">Terms and notes</label><textarea id="notes" rows="3" placeholder="Payment terms, delivery time, what’s not included"></textarea></div>
+<button class="button" type="submit">Print or save as PDF</button> <button class="button plain" type="button" id="clear">Clear everything</button>
+</form>
+<article class="sheet" aria-label="Quotation preview" id="sheet"></article>
+</div></main><script src="tool.js" defer></script></body></html>

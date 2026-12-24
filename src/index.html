@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Lapat Works | Phone-ready pages, short videos and small tools</title>
+<meta name="description" content="John fixes web pages that break on phones, cuts long videos into captioned Shorts and builds small tools for small businesses. {{COUNT}} open source fixes merged.">
+<meta name="theme-color" content="#ffc21a">
+<meta property="og:title" content="Lapat Works"><meta property="og:description" content="Pages, videos and small tools made to fit."><meta property="og:type" content="website">
+{{OG}}
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';img-src 'self' data:;style-src 'self' 'unsafe-inline';script-src 'self';base-uri 'none';form-action 'none';object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="assets/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="top"><div class="wrap">
+<a class="mark" href="./"><svg viewBox="0 0 32 32" aria-hidden="true"><path fill="#23206b" d="M0 0h32v32H0z"/><path fill="#ffc21a" d="M5 5h8v14h14v8H5z"/><path fill="#fff" d="M16 5h11v11H16z"/></svg>Lapat Works</a>
+<nav aria-label="Main"><a href="#fixes">Open source</a><a href="#work">Work</a><a href="#free">Free tools</a><a href="#prices">Prices</a><a href="#start">Start a job</a></nav>
+</div></header>
+<main id="main">
+<div class="hero"><div class="wrap">
+<h1>I make pages, videos and small tools that fit.</h1>
+<p class="lead">Your page should work on a phone. Your long video should work as a Short. Your tools should match how you already do the job. Send me the piece that doesn’t.</p>
+<div class="fit">
+<div class="frame" id="frame" aria-hidden="true"><span id="word">lapat</span></div>
+<div class="fitctl"><label for="width">Resize the box</label><input id="width" type="range" min="20" max="100" value="100"></div>
+<p class="means">“Lapat” is Filipino for a close, exact fit.</p>
+</div></div></div>
+
+<section class="fixes" id="fixes"><div class="wrap">
+<div class="cols">
+<div>
+<h2>{{COUNT}} of 100 fixes merged into other people’s software</h2>
+<div class="intro">
+<p>I’m working toward 100 accepted fixes in open source projects I don’t own. A yellow square is a fix the project’s own maintainers reviewed and merged. Empty squares are still ahead of me.</p>
+<p>It started as a hobby. I like finding out why something breaks, and improving software that other people depend on. It’s also how I practise for paid work: reproduce the problem, fix it, prove it with a test, then explain it to someone who can say no.</p>
+<p>The first was merged on {{FIRST}}. They now cover {{PROJECTS}} projects, and I’m still going.</p>
+</div>
+</div>
+<div>
+<ul class="board" aria-label="Progress toward 100 merged fixes">
+{{BOARD}}
+</ul>
+<div class="picked" id="picked" aria-live="polite"><strong>{{P_TITLE}}</strong><p>{{P_META}}</p><a href="{{P_URL}}">See this fix on GitHub</a></div>
+</div>
+</div>
+<div class="stories">
+<div><h3>A monitor that forgot its brightness</h3><p>Reconnecting a display could reset it to 50% in Vorssaint, a Mac utility. I matched each monitor to its saved setting by serial number. <a href="https://github.com/vorssaint/vorssaint-utils/pull/4868">Read the fix</a></p></div>
+<div><h3>A warning on the wrong line</h3><p>SQLFluff pointed at the wrong line in some templates, so people couldn’t find the problem. I corrected the line numbers and the inline exceptions. <a href="https://github.com/sqlfluff/sqlfluff/pull/9438">Read the fix</a></p></div>
+<div><h3>Pages squeezed on tablets</h3><p>Two pages in Musical Match Saga had borrowed a layout meant for a game screen. I removed it and checked the pages in three browsers. <a href="https://github.com/hannahro15/Musical-Match-Saga/pull/667">Read the fix</a></p></div>
+</div>
+<details><summary>List all {{COUNT}} merged fixes</summary><ul>
+{{LIST}}
+</ul></details>
+</div></section>
+
+<section id="work"><div class="wrap">
+<h2>Work you can open and try</h2>
+<p class="intro">The church videos are real, published work. The rest are samples I made to show what I can do, not client projects.</p>
+
+<div class="feature">
+<a href="samples/aircon/"><img src="assets/aircon.webp" width="1200" height="800" alt="Sample aircon cleaning website with a price estimator" loading="lazy"></a>
+<div><h3>A one-page site for a local service</h3><p>Sample business. Customers pick their aircon type and quantity, see the price straight away, and copy a booking message ready to send. The owner isn’t answering “how much po?” all day.</p><p class="go"><a href="samples/aircon/">Open the sample site</a></p></div>
+</div>
+<div class="feature flip">
+<a href="samples/phone-layout/"><img src="assets/phone-layout.webp" width="1200" height="800" alt="A booking card before the repair with its button cut off, and after with the whole button visible" loading="lazy"></a>
+<div><h3>A button customers couldn’t see</h3><p>Sample repair. This booking card pushed its button off the edge of small phones. After the fix it passed all 33 checks across three browser engines. Switch widths and compare both versions.</p><p class="go"><a href="samples/phone-layout/">Try the before and after</a></p></div>
+</div>
+
+<div class="sub"><h3>Shorts cut from longer talks</h3><p class="intro">Made with JIA Alabang’s media team and published on their channel. I chose the excerpts and guided the AI-assisted edits.</p>
+<div class="shorts">
+<a href="https://www.youtube.com/shorts/CXF5BI2hplE"><img src="assets/callback.webp" width="900" height="675" alt="" loading="lazy"><h3>One line to open and close</h3><p>The opening line returns at the end, once you know the story behind it.</p></a>
+<a href="https://www.youtube.com/shorts/BoJWIEkQXAo"><img src="assets/tracking.webp" width="900" height="675" alt="" loading="lazy"><h3>Keeping a moving speaker in frame</h3><p>The crop kept following a stage decoration. We made it follow the speaker.</p></a>
+<a href="https://www.youtube.com/shorts/6bbGNhTwyYQ"><img src="assets/captions.webp" width="900" height="675" alt="" loading="lazy"><h3>Three excerpts, one answer</h3><p>Cut into a question and answer, with checked English and Filipino captions.</p></a>
+<a href="https://www.youtube.com/shorts/ClRxA5-9wjs"><img src="assets/speech.webp" width="900" height="675" alt="" loading="lazy"><h3>Cleaner speech from a live room</h3><p>Less background noise, checked audio levels and a full vertical frame.</p></a>
+</div></div>
+
+<div class="feature sub">
+<img src="assets/logos.webp" width="1400" height="1225" alt="Four logo concepts: Amihan Sailing Club, Pipit Coffee Roasters, Sinta Floral Studio and Habi Textile Works" loading="lazy">
+<div><h3>Four logo concepts</h3><p>Samples for made-up businesses, drawn as vectors so they stay sharp on a sticker or a signboard.</p></div>
+</div>
+</div></section>
+
+<section class="free" id="free"><div class="wrap">
+<h2>Take these, they’re free</h2>
+<p class="intro">No sign-up. The tools run in your browser and nothing you type is sent to me.</p>
+<div class="rows">
+<div class="row"><h3>Quote maker</h3><p>Fill in your items, add VAT if you charge it, and save a clean quotation as a PDF. Made for small businesses in the Philippines.</p><a class="button" href="tools/quote-maker/">Make a quote</a></div>
+<div class="row"><h3>Width finder</h3><p>A bookmark that outlines whatever is making a web page scroll sideways on a phone.</p><a class="button" href="tools/width-finder/">Get the bookmark</a></div>
+<div class="row"><h3>Local service site</h3><p>The aircon sample as a single file. Change the name, prices and colours and use it for your own business.</p><a class="button" href="samples/aircon/index.html" download="local-service-site.html">Download the page</a></div>
+<div class="row"><h3>Knowloop</h3><p>Keeps your corrections in plain files and flags the mistakes your AI coding assistant keeps repeating. Open source.</p><a class="button" href="https://github.com/Valexander7/knowloop">View on GitHub</a></div>
+</div></div></section>
+
+<section id="prices"><div class="wrap">
+<h2>Small jobs, set prices</h2>
+<p class="intro">Start with something small and see how I work. You get the scope, price and date in writing before I begin.</p>
+<div class="rows">
+<div class="row"><h3>Phone check</h3><p>One page tested at three screen widths. You get a marked-up screenshot and a short report.</p><div class="price">$5</div></div>
+<div class="row"><h3>Captioned Short</h3><p>One vertical cut of up to 30 seconds from your footage, with captions and one revision.</p><div class="price">$10</div></div>
+<div class="row"><h3>Phone layout repair</h3><p>One sideways-scrolling problem fixed on one HTML and CSS page, with before and after proof.</p><div class="price">$45</div></div>
+<div class="row"><h3>Small tool</h3><p>A calculator, form or spreadsheet helper that takes one repeated chore off your hands.</p><div class="price"><small>from</small>$60</div></div>
+<div class="row"><h3>One-page site</h3><p>Your services, prices and a way to book, built for phones first. One round of changes.</p><div class="price"><small>from</small>$150</div></div>
+</div>
+<div class="terms">
+<div><h3>I use AI, and I say so</h3><p>AI tools help me write, edit and test. I direct the work, check the result and answer for it.</p></div>
+<div><h3>Your files stay private</h3><p>I won’t put your files into an AI tool unless you’ve agreed to it in writing.</p></div>
+<div><h3>Everything in writing</h3><p>I work by message, without calls, so there’s always a record of what we agreed.</p></div>
+</div>
+</div></section>
+
+<section class="about" id="start"><div class="wrap cols">
+<div>
+<img src="assets/john.webp" width="300" height="300" alt="John" loading="lazy">
+<h2>Hi, I’m John</h2>
+<div class="intro"><p>I live in Biñan, Laguna. By day I work in business operations, so I know the quotes, follow-ups and spreadsheets behind a small company.</p><p>The rest of the time I’m improving systems and software, partly because I enjoy it and partly to build a side business from it. I take on small jobs, tell you when something is new to me, and only accept work I can test.</p>
+<p><a href="https://github.com/Valexander7">GitHub</a> and <a href="https://contra.com/john_eliel_baladjay_e20yvf57/work">Contra</a></p></div>
+</div>
+<form id="brief">
+<h3>Tell me what doesn’t fit</h3>
+<div class="field"><label for="job">What do you need?</label><select id="job"><option>Phone check</option><option>Captioned Short</option><option>Phone layout repair</option><option>Small tool</option><option>One-page site</option><option>Something else</option></select></div>
+<div class="field"><label for="what">What’s going wrong, or what should it do?</label><textarea id="what" rows="4" required></textarea></div>
+<div class="field"><label for="link">Link to the page or video, if it’s public</label><input id="link" type="text" inputmode="url" autocomplete="off"></div>
+<div class="field"><label for="when">When do you need it?</label><input id="when" type="text" autocomplete="off"></div>
+<button class="button" type="submit">Copy my message</button>
+<p class="status" id="status" role="status"></p>
+<p>Then paste it to me on <a href="https://contra.com/john_eliel_baladjay_e20yvf57/about">my Contra profile</a>.</p>
+</form>
+</div></section>
+</main>
+<footer><div class="wrap"><span>Lapat Works, Biñan, Philippines</span><div><a href="https://github.com/Valexander7">GitHub</a><a href="https://contra.com/john_eliel_baladjay_e20yvf57/about">Contra</a></div></div></footer>
+<script src="site.js" defer></script>
+</body></html>

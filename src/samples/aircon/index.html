@@ -1,0 +1,70 @@
+<!doctype html>
+<!-- Free to use and change, from Lapat Works. Edit the business name, PRICES near the bottom, and the colours in :root. Before you publish, delete the "robots" line and the sample notice at the top of the page. -->
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ginhawa Aircon Cleaning | Sample site</title>
+<meta name="description" content="Sample one-page site for a local aircon cleaning service, with a price estimator.">
+<meta name="robots" content="noindex">
+<style>
+:root{--deep:#063f49;--sky:#c9ebf2;--pale:#eef8fa;--go:#c63d1e}
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;color:var(--deep);background:#fff;font:1.0625rem/1.55 "Avenir Next",Avenir,"Segoe UI",Roboto,sans-serif}
+h1,h2,h3,p{margin:0}h1,h2{line-height:1.1;letter-spacing:-.02em;text-wrap:balance}
+h1{font-size:clamp(2.2rem,5.4vw,4rem);font-weight:700}h2{font-size:clamp(1.7rem,3.4vw,2.5rem);font-weight:700}
+.w{max-width:1160px;margin:auto;padding-inline:clamp(18px,4vw,40px)}
+.note{background:var(--deep);color:#fff;font-size:.95rem;padding:10px 0}.note a{color:#fff}
+header{padding:18px 0;background:var(--sky)}header .w{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+header strong{font-size:1.3rem}header a{color:inherit;font-weight:600;padding:10px 0}
+.hero{background:linear-gradient(var(--sky) 62%,#fff 62%)}
+.hero .w{display:grid;grid-template-columns:1fr 410px;gap:clamp(28px,5vw,72px);padding-block:clamp(16px,3vw,36px) 64px;align-items:start}
+.hero p{margin-top:16px;font-size:1.15rem;max-width:44ch}
+.unit{margin-top:clamp(28px,4vw,52px);background:#fff;border-radius:22px 22px 34px 34px;height:clamp(110px,15vw,170px);max-width:560px;position:relative;box-shadow:0 14px 34px #063f4926;border:2px solid #dbeaed}
+.unit:before{content:"";position:absolute;left:5%;right:5%;bottom:16%;height:11%;border-radius:9px;background:var(--deep)}
+.unit:after{content:"";position:absolute;right:7%;top:26%;width:9px;height:9px;border-radius:50%;background:#1f9d61}
+form{background:#fff;border-radius:16px;box-shadow:0 14px 44px #063f4930;padding:26px}
+label{display:block;font-weight:600;margin:16px 0 6px}
+select,input{width:100%;min-height:48px;font:inherit;color:inherit;padding:10px 12px;border:1.5px solid #5f8a92;border-radius:9px;background:#fff}
+.total{display:flex;justify-content:space-between;align-items:baseline;margin-top:20px;padding-top:16px;border-top:1.5px solid #cfe1e5}
+.total output{font-size:2rem;font-weight:700}
+button{width:100%;min-height:52px;margin-top:16px;border:0;border-radius:9px;background:var(--go);color:#fff;font:600 1.1rem "Avenir Next","Segoe UI",sans-serif;cursor:pointer}button:hover{background:#a02f14}
+#msg{white-space:pre-wrap;margin-top:12px;font-size:1rem}
+:focus-visible{outline:3px solid var(--go);outline-offset:3px}
+section{padding:clamp(44px,6vw,80px) 0}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 64px}
+table{width:100%;border-collapse:collapse;margin-top:18px}td,th{text-align:left;padding:13px 0;border-bottom:1px solid #cfe1e5;font-weight:400}td{text-align:right;font-weight:600;white-space:nowrap}
+.pale{background:var(--pale)}ul{padding-left:1.1em;margin:14px 0 0}li{padding:5px 0}
+dt{font-weight:600;margin-top:18px}dd{margin:4px 0 0}
+@media(max-width:860px){.hero .w{grid-template-columns:minmax(0,1fr)}.hero{background:linear-gradient(var(--sky) 55%,#fff 55%)}}
+</style></head><body>
+<div class="note"><div class="w">Sample by Lapat Works. This business and its prices are made up.</div></div>
+<header><div class="w"><strong>Ginhawa Aircon Cleaning</strong><a href="#prices">See all prices</a></div></header>
+<main>
+<div class="hero"><div class="w">
+<div><h1>Clean aircon, cooler room</h1><p>We clean your unit at home and test it before we leave. Know the price before you book.</p><div class="unit" aria-hidden="true"></div></div>
+<form id="f"><h2>Get your price</h2>
+<label for="type">Aircon type</label><select id="type"></select>
+<label for="qty">How many units?</label><input id="qty" type="number" min="1" max="50" value="1" inputmode="numeric">
+<label for="area">Your barangay and city</label><input id="area" type="text" autocomplete="off" required>
+<label for="day">Preferred day</label><input id="day" type="date" required>
+<div class="total"><span>Total</span><output id="sum" for="type qty"></output></div>
+<button>Copy booking message</button><p id="msg" role="status"></p></form>
+</div></div>
+<section id="prices" class="pale"><div class="w two"><div><h2>Prices per unit</h2><table><tbody id="list"></tbody></table></div>
+<div><h2>What we do</h2><ul><li>Wash the filter, coil and blower</li><li>Clear the drain line</li><li>Check for leaks and odd sounds</li><li>Wipe down the area and test the cooling</li></ul></div></div></section>
+<section><div class="w"><h2>Before you book</h2><dl><dt>How long does it take?</dt><dd>About an hour for each unit.</dd><dt>What should I prepare?</dt><dd>A water source, an outlet, and some space under the unit.</dd><dt>How do I pay?</dt><dd>Cash or GCash after we test the unit with you.</dd></dl></div></section>
+</main>
+<script>
+const PRICES={'Window type':600,'Split type, wall mounted':1000,'Floor mounted':1600,'Ceiling cassette':1800};
+const $=id=>document.getElementById(id),peso=n=>'₱'+n.toLocaleString('en-PH');
+for(const [name,price] of Object.entries(PRICES)){
+  $('type').add(new Option(name,name));
+  const row=$('list').insertRow(),head=document.createElement('th');head.scope='row';head.textContent=name;row.append(head);row.insertCell().textContent=peso(price);
+}
+const count=()=>Math.min(50,Math.max(1,Math.floor(+$('qty').value)||1)),total=()=>PRICES[$('type').value]*count();
+const show=()=>$('sum').textContent=peso(total());
+$('type').onchange=$('qty').oninput=show;$('qty').onblur=()=>{$('qty').value=count();show()};show();
+$('f').onsubmit=async e=>{e.preventDefault();
+  const text=`Hi, I'd like to book an aircon cleaning.\n${count()} x ${$('type').value}\n${$('area').value.trim()}\nPreferred day: ${$('day').value}\nPrice shown: ${peso(total())}`;
+  try{await navigator.clipboard.writeText(text);$('msg').textContent='Copied. Paste this in your chat:\n\n'+text}catch{$('msg').textContent='Copy this into your chat:\n\n'+text}};
+</script></body></html>
