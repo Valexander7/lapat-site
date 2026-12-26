@@ -30,6 +30,27 @@ base = os.environ.get("SITE_URL", "").rstrip("/")
 og = f'<link rel="canonical" href="{base}/"><meta property="og:url" content="{base}/"><meta property="og:image" content="{base}/assets/share.png"><meta name="twitter:card" content="summary_large_image">' if base else ""
 v = dict(COUNT=len(prs), PROJECTS=len({name(p) for p in prs}), FIRST=day(prs[0]), BOARD=board, LIST=listing, OG=og, P_TITLE=e(last["title"]), P_META=e(meta(last)), P_URL=e(last["url"]))
 D = R / "dist"; shutil.rmtree(D, ignore_errors=True); shutil.copytree(R / "src", D)
+subprocess.run([
+    "node_modules/.bin/esbuild", "scripts/pitik.js", "--bundle", "--minify",
+    "--format=esm", "--target=es2021", "--outfile=dist/samples/pitik/model.js",
+], cwd=R, check=True)
+# Give direct links to the sample pages a project-specific preview.
+for page, image in {
+    "reel/index.html": "reel", "pitik/index.html": "pitik-web",
+    "pitik/film.html": "pitik", "salo/commercial.html": "salo",
+    "salo/breakdown.html": "salo", "logo/index.html": "logo-film",
+}.items():
+    path = D / "samples" / page
+    text = path.read_text()
+    if base:
+        url = e(base + "/samples/" + page.removesuffix("index.html"))
+        title = text.split("<title>")[1].split("</title>")[0]
+        description = text.split('<meta name="description" content="')[1].split('"')[0]
+        tags = [f'<link rel="canonical" href="{url}">', '<meta name="twitter:card" content="summary_large_image">']
+        for key, value in dict(title=title, description=description, type="website", url=url,
+                               image=f"{e(base)}/assets/{image}.webp").items():
+            tags.append(f'<meta property="og:{key}" content="{value}">')
+        path.write_text(text.replace("</head>", "\n".join(tags) + "\n</head>"))
 t = (D / "index.html").read_text()
 for k, x in v.items(): t = t.replace("{{%s}}" % k, str(x))
 assert "{{" not in t, "unfilled placeholder"

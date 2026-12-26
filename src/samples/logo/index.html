@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
+<title>Lapat Works 3D logo animation | Lapat Works</title>
+<meta name="description" content="A logo in three pieces. Watch the Blender animation in wide, vertical or square format and see how the sound matches the movement.">
+<meta name="theme-color" content="#ffc21a">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../player.css">
+<script src="../player.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="mark" href="../../"><img src="../../assets/mark.svg" alt="" width="30" height="30">Lapat Works</a>
+<a href="../../#logo-film">All work</a>
+</div></header>
+<main class="wrap" id="main">
+<section class="ident" aria-labelledby="title">
+<div class="intro">
+<h1 id="title">Two clicks, <br>one logo.</h1>
+<p>In Filipino, <em>lapat</em> means a close fit. I turned the Lapat Works logo into three pieces in Blender so you can see and hear them click into place.</p>
+<small>A personal project by John Eliel Baladjay. I used AI to help animate the logo and create the sound.</small>
+</div>
+<div class="player">
+<video controls playsinline preload="none" src="wide.mp4" poster="wide.jpg" data-shape="wide" data-mobile aria-label="The yellow L and white square click into an indigo tile. The camera turns overhead and Lapat Works appears with three notes.">
+<track kind="captions" srclang="en" label="English" src="effects.vtt">
+<a href="wide.mp4">Open video</a>
+</video>
+<div class="formats" role="group" aria-label="Video format">
+<button type="button" aria-pressed="true" data-shape="wide" data-file="wide.mp4" data-poster="wide.jpg">Wide</button>
+<button type="button" aria-pressed="false" data-shape="vertical" data-file="vertical.mp4" data-poster="vertical.jpg">Vertical</button>
+<button type="button" aria-pressed="false" data-shape="square" data-file="square.mp4" data-poster="square.jpg">Square</button>
+</div></div>
+</section>
+<section class="more" aria-labelledby="making">
+<h2 id="making">How the pieces fit</h2>
+<div class="steps">
+<figure><div class="art grid"><img src="../../assets/mark.svg" alt="The original flat mark on a square grid."></div>
+<figcaption><h3>Start with the mark</h3><p>I kept the proportions of the original artwork, right down to the gap between the L and the square.</p></figcaption></figure>
+<figure><div class="art"><img src="fit.jpg" width="960" height="600" loading="lazy" alt="The L is in its slot, with the square still hovering over the other opening."></div>
+<figcaption><h3>Give it depth</h3><p>I cut two recesses into the base and rounded the edges so the highlights move as the camera turns.</p></figcaption></figure>
+<figure><div class="art tones"><img src="sound.svg" width="480" height="300" alt="The soundtrack shows the two clicks followed by three notes."></div>
+<figcaption><h3>Time the landing</h3><p>The L lands on the first click and the square on the second. Three short notes bring in the name.</p></figcaption></figure>
+</div></section>
+</main>
+</body>
+</html>

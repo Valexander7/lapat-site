@@ -1,5 +1,7 @@
 import {test,expect} from '@playwright/test';import Axe from '@axe-core/playwright';import fs from 'fs';
-const pages=['','samples/aircon/','samples/phone-layout/','tools/quote-maker/','tools/width-finder/'];
+const pages=['','samples/aircon/','samples/phone-layout/','tools/quote-maker/','tools/width-finder/',
+  'samples/reel/','samples/pitik/film.html','samples/pitik/','samples/salo/commercial.html',
+  'samples/salo/breakdown.html','samples/logo/'];
 for(const p of pages){
   for(const [w,h] of [[320,640],[375,812],[768,576],[901,700],[1280,800]])test(`${p||'home'} fits ${w}px`,async({page})=>{
     const errs=[];page.on('console',m=>m.type()==='error'&&errs.push(m.text()));page.on('pageerror',e=>errs.push(String(e)));

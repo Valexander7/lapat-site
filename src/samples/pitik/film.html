@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self';object-src 'none';base-uri 'none';form-action 'none'">
+<title>Pitik 3D product film | Lapat Works</title>
+<meta name="description" content="An eight-second Blender product film for Pitik, a fictional desktop media controller. Watch the vertical or feed cut, then try the 3D model.">
+<meta name="theme-color" content="#f1f0fb">
+<link rel="icon" href="../../assets/mark.svg" type="image/svg+xml">
+<link rel="preload" href="../../assets/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="../../assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../player.css">
+<script src="../player.js" defer></script>
+</head>
+<body class="portrait">
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap">
+<a class="mark" href="../../"><img src="../../assets/mark.svg" alt="" width="30" height="30">Lapat Works</a>
+<a href="../../#pitik-film">All work</a>
+</div></header>
+<main class="wrap" id="main">
+<div class="intro">
+<h1>Three keys and a dial.</h1>
+<p>Pitik is my idea for a desktop media controller. In eight seconds, the parts come together and the play key gets its first tap.</p>
+<a href="./">Try Pitik in 3D</a>
+<small>A personal concept by John Eliel Baladjay. I used Blender and AI assistance to model, animate and add sound to the controller.</small>
+</div>
+<div class="player">
+<video controls playsinline preload="none" src="reel.mp4" poster="reel.webp" data-shape="vertical" aria-label="A yellow dial turns, three keys snap into place and the play button clicks. The dial spins to a stop. Sound effects only.">
+<track kind="captions" srclang="en" label="English" src="effects.vtt">
+<a href="reel.mp4">Open video</a>
+</video>
+<div class="formats" role="group" aria-label="Video format">
+<button type="button" aria-pressed="true" data-shape="vertical" data-file="reel.mp4" data-poster="reel.webp">Vertical 9:16</button>
+<button type="button" aria-pressed="false" data-shape="feed" data-file="film.mp4" data-poster="film.webp">Feed 4:5</button>
+</div></div>
+</main>
+</body>
+</html>

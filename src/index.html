@@ -12,6 +12,7 @@
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
 <link rel="preload" href="assets/anybody.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/instrument-sans.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -22,8 +23,14 @@
 </div></header>
 <main id="main">
 <div class="hero"><div class="wrap">
+<div class="opening">
 <h1>I make pages, videos and small tools that fit.</h1>
 <p class="lead">Your page should work on a phone. Your long video should work as a Short. Your tools should match how you already do the job. Send me the piece that doesn’t.</p>
+<a class="watch" href="samples/reel/">
+<span class="button"><svg viewBox="0 0 16 18" width="16" height="18" aria-hidden="true"><path fill="#ffc21a" d="M1 1v16l14-8z"/></svg>Watch the showreel <span>0:21</span></span>
+<img src="samples/pitik/mango51.webp" width="900" height="826" fetchpriority="high" alt="">
+</a>
+</div>
 <div class="fit">
 <div class="frame" id="frame" aria-hidden="true"><span id="word">lapat</span></div>
 <div class="fitctl"><label for="width">Resize the box</label><input id="width" type="range" min="20" max="100" value="100"></div>
@@ -59,7 +66,22 @@
 
 <section id="work"><div class="wrap">
 <h2>Work you can open and try</h2>
-<p class="intro">The church videos are real, published work. The rest are samples I made to show what I can do, not client projects.</p>
+<p class="intro">These are personal samples I made with AI assistance. The church videos below are published work with JIA Alabang’s media team.</p>
+<p class="reel-link" id="showreel"><a href="samples/reel/">Watch all four in the 21-second showreel</a></p>
+<div class="showcase">
+<a id="pitik-film" href="samples/pitik/film.html">
+<div class="cover"><img src="assets/pitik.webp" width="1200" height="900" loading="lazy" alt=""><span>0:08</span></div>
+<h3>Pitik product film</h3><p>Three keys and a dial snap into place in a 3D animation made in Blender.</p></a>
+<a id="pitik" href="samples/pitik/">
+<div class="cover"><img src="assets/pitik-web.webp" width="1280" height="800" loading="lazy" alt=""><span>Interactive</span></div>
+<h3>Pitik in your browser</h3><p>Turn the controller, try three colors and lift the keys to see inside.</p></a>
+<a id="salo" href="samples/salo/commercial.html">
+<div class="cover"><img src="assets/salo.webp" width="1200" height="900" loading="lazy" alt=""><span>0:24</span></div>
+<h3>Salo commercial</h3><p>Watch the ad, then compare the original footage with my vertical edit.</p></a>
+<a id="logo-film" href="samples/logo/">
+<div class="cover"><img src="assets/logo-film.webp" width="1200" height="900" loading="lazy" alt=""><span>0:04</span></div>
+<h3>Lapat Works logo</h3><p>See how I timed the two pieces of the 3D logo to land on two clicks.</p></a>
+</div>
 
 <div class="feature">
 <a href="samples/aircon/"><img src="assets/aircon.webp" width="1200" height="800" alt="Sample aircon cleaning website with a price estimator" loading="lazy"></a>
