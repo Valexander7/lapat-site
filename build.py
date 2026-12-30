@@ -32,7 +32,7 @@ v = dict(COUNT=len(prs), PROJECTS=len({name(p) for p in prs}), FIRST=day(prs[0])
 D = R / "dist"; shutil.rmtree(D, ignore_errors=True); shutil.copytree(R / "src", D)
 subprocess.run([
     "node_modules/.bin/esbuild", "scripts/pitik.js", "--bundle", "--minify",
-    "--format=esm", "--target=es2021", "--outfile=dist/samples/pitik/model.js",
+    "--format=esm", "--target=es2021", "--outfile=dist/samples/pitik/model-2.js",
 ], cwd=R, check=True)
 # Give direct links to the sample pages a project-specific preview.
 for page, image in {

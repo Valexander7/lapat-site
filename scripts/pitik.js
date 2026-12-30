@@ -1,5 +1,6 @@
 import * as T from 'three';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+import { unpack } from './mesh.mjs';
 
 // The original Blender geometry is packed as 16-bit positions and 8-bit normals.
 // Keep Three.js and all WebGL work outside the basic, image-based controls.
@@ -59,21 +60,11 @@ export function makeModel(canvas, gl, packed) {
     Printed: '#19163c',
     Unlit: '#434254'
   };
-  const decode = s => Uint8Array.fromBase64 ? Uint8Array.fromBase64(s) : Uint8Array.from(atob(s), c => c.charCodeAt(0));
-  for (const [group, id, pt, ix] of packed) {
-    const buf = new DataView(decode(pt).buffer),
-      pos = [],
-      norm = [];
-    for (let j = 0; j < buf.byteLength; j += 9) {
-      for (let k = 0; k < 3; k++) {
-        pos.push(buf.getInt16(j + 2 * k, true) / 1e4);
-        norm.push(buf.getInt8(j + 6 + k) / 127);
-      }
-    }
+  for (const { group, id, pos, norm, index } of packed.map(unpack)) {
     const geo = new T.BufferGeometry();
-    geo.setAttribute('position', new T.Float32BufferAttribute(pos, 3));
-    geo.setAttribute('normal', new T.Float32BufferAttribute(norm, 3));
-    geo.setIndex(new T.BufferAttribute(new Uint16Array(decode(ix).buffer), 1));
+    geo.setAttribute('position', new T.BufferAttribute(pos, 3));
+    geo.setAttribute('normal', new T.BufferAttribute(norm, 3));
+    geo.setIndex(new T.BufferAttribute(index, 1));
     if (!materials[id]) {
       const lit = id.startsWith('bar') && +id.slice(3) <= 8;
       materials[id] = new T.MeshStandardMaterial({
