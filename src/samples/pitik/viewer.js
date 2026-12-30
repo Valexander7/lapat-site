@@ -140,8 +140,8 @@ function unavailable() {
 }
 async function loadModel() {
   const [{ makeModel }, mesh] = await Promise.all([
-    import('./model.js'),
-    fetch('./mesh.json').then(response => response.json())
+    import('./model-2.js'),
+    fetch('./mesh-2.json').then(response => response.json())
   ]);
   if (!gl || gl.isContextLost()) return;
   render = makeModel(canvas, gl, mesh);
